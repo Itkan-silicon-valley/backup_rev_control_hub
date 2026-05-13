@@ -1,0 +1,19 @@
+[workspace]
+authors = ["Faisal <faisal@eclipse30618.com>"]
+channels = ["conda-forge"]
+name = "backup_rev_control_hub"
+platforms = ["osx-arm64", "linux-64", "win-64"]
+version = "0.1.0"
+
+[tasks]
+backup = "python backup_rev_control_hub.py backup --transport tcp --host 192.168.43.1 --port 5555"
+restore = "python backup_rev_control_hub.py restore --transport tcp --host 192.168.43.1 --port 5555"
+backupusb = "python backup_rev_control_hub.py backup --transport usb"
+restoreusb = "python backup_rev_control_hub.py restore --transport usb"
+check = "python -m py_compile backup_rev_control_hub.py"
+
+[dependencies]
+python = ">=3.11,<3.13"
+
+[pypi-dependencies]
+adb-shell = { version = ">=0.4.4,<0.5", extras = ["usb"] }
