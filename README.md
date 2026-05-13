@@ -7,6 +7,13 @@ The backup path uses ADB (the native Python `adb-shell` package) to pull files f
 
 ## Setup
 
+If you don't have `pixi`, install it.
+
+```bash
+curl -fsSL https://pixi.sh/install.sh | bash
+# open a new shell for settings to loads
+```
+then clone this repo.
 ```bash
 git clone THIS_REPO
 cd backup_rev_control_hub
